@@ -1,3 +1,4 @@
+import { ResourceCharts } from '@/components/dashboard/ResourceCharts';
 import { SparkAvatar } from '@/components/ui/SparkAvatar';
 import { useEffect, useState, type ReactNode } from 'react';
 import { startAuthentication, startRegistration, browserSupportsWebAuthn } from '@simplewebauthn/browser';
@@ -100,6 +101,7 @@ export default function App() {
       ) : (
         <section className="flex-1 py-10 sm:py-14">
           <p className="text-sm tracking-widest text-spark">ESPACE PERSONNEL</p><h1 className="mt-3 text-3xl font-medium sm:text-4xl">Bienvenue à bord.</h1><p className="mt-4 max-w-2xl leading-relaxed text-muted">Ton accès est protégé par passkey. Le terminal et le monitoring seront ajoutés à la prochaine étape.</p>
+          <ResourceCharts />
           <div className="mt-9 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
             <section className="rounded-2xl border border-line bg-panel p-6"><h2 className="text-xl font-medium">Tes passkeys</h2><p className="mt-2 text-sm text-muted">Une passkey peut être synchronisée sur plusieurs appareils par son gestionnaire.</p>
               <ul className="mt-5 divide-y divide-line">{session.passkeys.map(key => <li key={key.id} className="flex flex-wrap items-center justify-between gap-4 py-5"><div><p className="font-medium">{key.name}</p><p className="mt-1 text-sm text-muted">{key.current ? 'Utilisée pour cette session' : 'Passkey autorisée'} · {key.backedUp ? 'Sauvegardée par le gestionnaire' : 'Sauvegarde non signalée'}</p></div><Button subtle disabled={busy || session.passkeys.length <= 1} onClick={() => { if (confirm(`Révoquer la passkey « ${key.name} » et ses sessions ?`)) void run(async () => { await authenticate(true); await api('passkeys/delete', { id: key.id }); await refresh(); }); }}>Révoquer</Button></li>)}</ul>
