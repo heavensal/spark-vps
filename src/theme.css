@@ -1,16 +1,2 @@
-@import "tailwindcss";
-
-/* Modifier ces valeurs pour faire évoluer l'identité de Spark. */
-@theme {
-  --color-space: #090e17;
-  --color-panel: #111a28;
-  --color-line: #28374b;
-  --color-spark: #80d5ff;
-  --color-ink: #edf5ff;
-  --color-muted: #a4b4c9;
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
-}
-
-body { margin: 0; background: var(--color-space); color: var(--color-ink); }
-button, a { -webkit-tap-highlight-color: transparent; }
-::selection { background: var(--color-spark); color: var(--color-space); }
+/* Compatibilité : le thème est désormais centralisé dans styles/theme.css. */
+@import "./styles/theme.css";
